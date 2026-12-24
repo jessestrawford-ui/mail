@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gmail search test</title>
+<body style="font:17px -apple-system,sans-serif;padding:24px;background:#f6f8fc">
+<h3>Tap each. Which opens Gmail showing the RBC dispute email?</h3>
+<div id="l"></div>
+<script>
+var q=encodeURIComponent('subject:"RBC DISPUTES RESPONSE REQUIRED"');
+var opts=[
+["S1","googlegmail://search?q="+q],
+["S2","googlegmail:///search?q="+q],
+["S3","googlegmail:///search/"+q],
+["S4","googlegmail://search/"+q],
+["S5","googlegmail:///co?search="+q],
+["S6","googlegmail://?q="+q],
+["S7","googlegmail:///#search/"+q]];
+document.getElementById("l").innerHTML=opts.map(function(o){return '<p><a href="'+o[1]+'" style="display:block;padding:14px;background:#1a73e8;color:#fff;border-radius:12px;text-decoration:none">'+o[0]+'</a></p>'}).join("");
+</script></body>
