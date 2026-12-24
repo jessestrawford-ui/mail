@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open email</title>
+<body style="font:17px -apple-system,sans-serif;text-align:center;padding:48px 20px;background:#f6f8fc">
+<p><a id="a" style="display:inline-block;padding:14px 24px;background:#1a73e8;color:#fff;border-radius:12px;text-decoration:none">Open in Mail</a></p>
+<p><a id="w" style="color:#555">Open in Gmail on the web</a></p>
+<script>
+var p=new URLSearchParams((location.hash||"").slice(1));
+var m=p.get("m")||"", t=(p.get("t")||"").replace(/[^0-9a-f]/gi,"");
+var app="message://%3C"+encodeURIComponent(m)+"%3E";
+document.getElementById("a").href=app;
+document.getElementById("w").href="https://mail.google.com/mail/u/0/#all/"+t;
+if(m)location.href=app;
+</script></body>
