@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gmail link test</title>
+<body style="font:17px -apple-system,sans-serif;padding:24px;background:#f6f8fc">
+<h3>Tap each, note which opens the RBC email</h3>
+<div id="l"></div>
+<script>
+var h=(location.hash||"#1a20e7aa3e74ad1f").slice(1).replace(/[^0-9a-f]/gi,"");
+var d=BigInt("0x"+h).toString();
+var opts=[
+["A","googlegmail:///cv="+h+"/accountId=1/"],
+["B","googlegmail:///cv="+h],
+["C","googlegmail://cv="+h],
+["D","googlegmail:///cv="+d+"/accountId=1/"],
+["E","googlegmail:///cv="+h+"/accountId=0/"],
+["F","googlegmail://thread/"+h],
+["G","googlegmail:///message/"+h],
+["H","googlegmail://"]];
+document.getElementById("l").innerHTML=opts.map(function(o){return '<p><a href="'+o[1]+'" style="display:block;padding:14px;background:#1a73e8;color:#fff;border-radius:12px;text-decoration:none">'+o[0]+'</a></p>'}).join("");
+</script></body>
