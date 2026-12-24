@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open in Gmail</title>
+<body style="font:17px -apple-system,sans-serif;text-align:center;padding:48px 20px;background:#f6f8fc">
+<p><a id="a" style="display:inline-block;padding:14px 24px;background:#1a73e8;color:#fff;border-radius:12px;text-decoration:none">Open in Gmail</a></p>
+<p><a id="w" style="color:#555">Open in browser instead</a></p>
+<script>
+var t=(location.hash||"").slice(1).replace(/[^0-9a-f]/gi,"");
+var app="googlegmail:///cv="+t+"/accountId=1/";
+var web="https://mail.google.com/mail/u/0/#all/"+t;
+document.getElementById("a").href=app;
+document.getElementById("w").href=web;
+if(t)location.href=app;
+</script>
+</body>
